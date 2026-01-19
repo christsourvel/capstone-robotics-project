@@ -1,0 +1,6 @@
+<launch>
+<include file="$(find dc_motor_driver)/launch/dc_motor_driver.launch" />
+<include file="$(find ultrasonic__hc_sr04)/launch/read_sensor.launch" />
+<include file="$(find imu__bno055)/launch/read__sensor.launch" />
+</launch>
+

@@ -1,0 +1,13 @@
+<launch>
+
+   <!--rosparam file="$(find imu_bno055)/yaml/params.yaml" command="load" /-->
+
+   <!--param name="rate" value="100"/-->
+
+   <!--node name="kinematics" pkg="robo2_redundant" type="kinematics.py" output="screen" /-->
+   <node name="read_sensor" pkg="imu__lsm9ds1" type="read_sensor.py" output="screen" cwd="node" >
+     <param name="rate" value="100"/>
+   </node>
+   <!-- <include file="$(find ros_template_pkg)/launch/launch_1.launch" /> -->
+
+</launch>

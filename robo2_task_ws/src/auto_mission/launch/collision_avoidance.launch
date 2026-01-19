@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Accept arguments from parent launch file -->
+  <arg name="goal_x" default="0.64" />
+  <arg name="goal_y" default="-0.64" />
+  <arg name="Katt" default="0.8" />
+  <arg name="Krep" default="0.06" />
+  <arg name="obstacle_threshold" default="0.4" />
+  <arg name="max_velocity" default="0.22" />
+
+  <!-- Collision Avoidance Node -->
+  <node name="collision_avoidance" pkg="auto_mission" type="collision_avoidance" output="screen">
+    <!-- Parameters -->
+    <param name="rate" value="10" />
+    
+    <!-- Potential Field Parameters - now using arguments -->
+    <param name="Katt" value="$(arg Katt)" />           <!-- Attractive force gain -->
+    <param name="Krep" value="$(arg Krep)" />           <!-- Repulsive force gain -->
+    <param name="obstacle_threshold" value="$(arg obstacle_threshold)" />  <!-- Obstacle detection threshold -->
+    <param name="max_velocity" value="$(arg max_velocity)" />   <!-- Maximum velocity limit -->
+    
+    <!-- Goal Position - now using arguments -->
+    <param name="goal_x" value="$(arg goal_x)" />
+    <param name="goal_y" value="$(arg goal_y)" />
+    
+    <!-- Remap topics if needed -->
+    <remap from="/cmd_vel" to="/cmd_vel"/>
+    <remap from="/imu_bno055/imu" to="/imu_bno055/imu"/>
+    <remap from="/ultrasonic__hc_sr04/front" to="/ultrasonic__hc_sr04/front"/>
+    <remap from="/ultrasonic__hc_sr04/front_left" to="/ultrasonic__hc_sr04/front_left"/>
+    <remap from="/ultrasonic__hc_sr04/front_right" to="/ultrasonic__hc_sr04/front_right"/>
+    <remap from="/ultrasonic__hc_sr04/left" to="/ultrasonic__hc_sr04/left"/>
+    <remap from="/ultrasonic__hc_sr04/right" to="/ultrasonic__hc_sr04/right"/>
+  </node>
+</launch>

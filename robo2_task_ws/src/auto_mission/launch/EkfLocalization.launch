@@ -1,0 +1,4 @@
+<launch>
+  <node pkg="auto_mission" type="ekf_localization_node" name="EkfLocalization" output="screen"/>
+  <node pkg="auto_mission" type="pose_logger.py" name="pose_logger" output="screen"/>
+</launch>

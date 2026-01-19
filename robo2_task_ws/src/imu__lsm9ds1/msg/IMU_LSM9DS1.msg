@@ -1,0 +1,5 @@
+std_msgs/Header header
+std_msgs/Float32 temperature
+geometry_msgs/Vector3 accelerometer
+geometry_msgs/Vector3 gyroscope
+geometry_msgs/Vector3 magnetometer

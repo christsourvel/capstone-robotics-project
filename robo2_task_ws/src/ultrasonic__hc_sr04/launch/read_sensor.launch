@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+
+<launch>
+	<!-- Front -->
+   <node pkg="ultrasonic__hc_sr04" type="read_sensor.py" name="sonar__front" output="screen">
+		<param name="config" value="front" />
+		<param name="echo_pin" value="20" /> 
+		<param name="trigger_pin" value="21" />
+	</node> 
+	<!-- Front  Left-->
+   <node pkg="ultrasonic__hc_sr04" type="read_sensor.py" name="sonar__front_left" output="screen">
+		<param name="config" value="front_left" />
+		<param name="echo_pin" value="16" />
+		<param name="trigger_pin" value="19" />
+	</node> 
+	<!-- Front  Right-->
+   <node pkg="ultrasonic__hc_sr04" type="read_sensor.py" name="sonar__front_right" output="screen">
+		<param name="config" value="front_right" />
+		<param name="echo_pin" value="12" />
+		<param name="trigger_pin" value="13" />
+	</node> 
+	<!-- Left -->
+   <node pkg="ultrasonic__hc_sr04" type="read_sensor.py" name="sonar__left" output="screen">
+		<param name="config" value="left" />
+		<param name="echo_pin" value="6" />
+		<param name="trigger_pin" value="25" />
+	</node>
+	<!-- Right -->
+   <node pkg="ultrasonic__hc_sr04" type="read_sensor.py" name="sonar__right" output="screen">
+		<param name="config" value="right" />
+		<param name="echo_pin" value="5" />
+		<param name="trigger_pin" value="24" />
+	</node>
+
+</launch>
